@@ -1,0 +1,16 @@
+# Run the cloud notebook
+
+Both Colab exports have been imported and verified. The active release is balance-free XGBoost. Running a notebook is optional and is only needed to reproduce or extend the experiments. [Results and comparison](BALANCE_FREE_RESULTS.md)
+
+1. Open [Google Colab](https://colab.research.google.com/). Sign in to your own account. Choose **File → Upload notebook** and select `notebooks/PaySim_Cloud_Training.ipynb` from this project.
+2. Under **Runtime → Change runtime type**, choose a hosted Python CPU runtime. Select **Runtime → Run all**. Keep the tab open. Setup installs KaggleHub 0.3.13 in the notebook kernel and prepares a separate Python 3.12 training environment. The acquisition cell calls `kagglehub.dataset_download("ealaxi/paysim1")`, finds the single `PS_*.csv` and passes its absolute path to `prepare.py`. Preparation samples across the file. Training and evaluation follow. [KaggleHub dataset download API](https://github.com/Kaggle/kagglehub#download-dataset)
+3. Review the full-balance rule counts, matched XGBoost validation ablations, chronological fold boundaries, held-out results and baseline AP. The final cell downloads `paysim-models-no-balances.zip`. Save it alongside your original archive in `data`.
+4. To install a newly exported bundle, run `.\.venv\Scripts\python.exe -m scripts.import_bundle data\paysim-models-no-balances.zip` in PowerShell from the project root. The importer validates hashes, local replay and the balance-free policy before switching versions. Run `.\.venv\Scripts\python.exe -m scripts.audit_bundle data\paysim-models-no-balances.zip` for the arithmetic and reference checks. Refresh the dashboard. Both installed releases appear under **Model laboratory → Compare research releases**. Importing an archive changes the active version.
+5. In [Kaggle Notebooks](https://www.kaggle.com/code), create a notebook and use **File → Import notebook**. Attach [the PaySim dataset](https://www.kaggle.com/datasets/ealaxi/paysim1) using **Add Input**, enable Internet in notebook settings and run all cells on CPU. Download `payment_lab/paysim-models-no-balances.zip` from the working directory or saved output. Resume at step 4.
+
+### Reproduce the original results without retraining
+
+In Colab, run the setup and data-preparation cells. In the Files panel, open `/content/payment_lab`, upload your own original ZIP and name the uploaded copy `legacy-paysim-models.zip`. Run the cells that **write** `train.py` and `replay.py`, then the optional replay cell. Stop before the cell that **runs** `train.py` for a replay-only session. The replay reloads all four saved estimators, repeats the validation cutoff search, and checks full test matrices, AP, ROC area, trapezoidal PR area and missed exposure against the archived report. To run the new experiment as well, continue through the remaining cells. Both operations use the hosted runtime.
+
+If Colab reports an HTTP error during acquisition, use Kaggle with the attached dataset. A disconnected hosted runtime can lose its working files. Download the ZIP after training. For a failed setup cell, check hosted Internet access. Versions and Python major/minor must match the manifest at import. Local development and fixture mode can proceed independently.
+

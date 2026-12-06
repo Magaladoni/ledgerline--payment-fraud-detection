@@ -1,0 +1,12 @@
+.venv
+.work
+.git
+__pycache__
+**/__pycache__
+.pytest_cache
+outputs
+data/*
+!data/example.csv
+models/*
+logs/*
+

@@ -1,0 +1,41 @@
+
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Workspace files
+.work/
+
+# Logs and generated outputs
+logs/*
+outputs/*
+
+# Local databases
+data/*.sqlite*
+*.db
+
+# Model artifacts
+models/*
+
+# Raw datasets
+data/*.csv
+!data/example.csv
+*.pkl
+*.zip
+
+# Credentials
+.streamlit/secrets.toml
+.env
+.env.*
+!.env.example
+kaggle.json
+
+# Operating system files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,5 @@
+step,type,amount,oldbalanceOrg,oldbalanceDest
+12,PAYMENT,240,12000,840
+36,TRANSFER,48000,48000,0
+42,CASH_IN,1500,900,5700
+
